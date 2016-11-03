@@ -3,16 +3,16 @@
 - Default account type is starter
 
 ```php
-use Ncaneldiee\Rajaongkir\Rajaongkir;
+use Ncaneldiee\Rajaongkir;
 
-$rajaongkir = new Rajaongkir(YOUR_API_KEY);
+$rajaongkir = new Rajaongkir\Domestic(YOUR_API_KEY);
 ```
-- You can define your account type with constant `RajaOngkir::ACCOUNT_STARTER`, `RajaOngkir::ACCOUNT_BASIC`, or `RajaOngkir::ACCOUNT_PRO`
+- You can define your account type with constant `Rajaongkir\Domestic::ACCOUNT_STARTER`, `Rajaongkir\Domestic::ACCOUNT_BASIC`, or `Rajaongkir\Domestic::ACCOUNT_PRO`
 
 ```php
-use Ncaneldiee\Rajaongkir\Rajaongkir;
+use Ncaneldiee\Rajaongkir;
 
-$rajaongkir = new Rajaongkir(YOUR_API_KEY, RajaOngkir::ACCOUNT_PRO);
+$rajaongkir = new Rajaongkir\Domestic(YOUR_API_KEY, Rajaongkir\Domestic::ACCOUNT_PRO);
 ```
 
 Tips : use `$rajaongkir->account();` to check your account type
@@ -145,9 +145,9 @@ $rajaongkir->waybill($id, $courier);
 - Initialization
 
 ```php
-use Ncaneldiee\Rajaongkir\RajaongkirInternational;
+use Ncaneldiee\Rajaongkir;
 
-$rajaongkirinterntional = new RajaongkirInternational(YOUR_API_KEY);
+$rajaongkirinterntional = new Rajaongkir\International(YOUR_API_KEY);
 ```
 
 Note : default account type for international shipping is basic
@@ -176,6 +176,6 @@ $rajaongkirinterntional->destination($id);
 $rajaongkirinterntional->cost($origin, $destination, $shipment, $courier);
 ```
 
-Note : method `cost` in `RajaOngkirInternational` have same ability with method `cost` in `Rajaongkir` except using  specific `origin` or `destination` type
+Note : method `cost` in `Rajaongkir\International` have same ability with method `cost` in `Rajaongkir\Domestic` except using  specific `origin` or `destination` type
 
 Tips : use `$rajaongkir->currency();` to rupiah exchange rate
